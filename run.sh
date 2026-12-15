@@ -1,6 +1,4 @@
-#!/bin/bash
-# Compile and run:  ./run.sh   or   ./run.sh stress
-cd "$(dirname "$0")"
+#!/bin/sh
 mkdir -p out
 javac -cp "lib/*" -d out *.java || exit 1
-java --enable-native-access=ALL-UNNAMED -cp "out:lib/*" Main "$@"
+java -cp "out:lib/*" Main "$@"
